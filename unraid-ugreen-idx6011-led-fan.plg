@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "unraid-ugreen-idx6011-led-fan">
 <!ENTITY author "omgapuppy">
-<!ENTITY version "2026.08.27.2">
+<!ENTITY version "2026.12.03">
 <!ENTITY plgdir "/boot/config/plugins/&name;">
 ]>
 <PLUGIN name="&name;" author="&author;" version="&version;" min="7.0.0"
@@ -10,6 +10,9 @@
  support="https://github.com/omgapuppy/unraid-ugreen-idx6011-led-fan/issues"
  pluginURL="https://github.com/omgapuppy/unraid-ugreen-idx6011-led-fan/releases/latest/download/unraid-ugreen-idx6011-led-fan.plg">
 <CHANGES>
+###2026.12.03
+- Fixes LED monitor and fan probe installation when the boot flash masks execute permissions.
+- Extracts the payload without restoring archive ownership so the completion marker is written on VFAT.
 ###2026.08.27.2
 - Adds the upstream iDX6011 line-art icon to the Unraid Plugins and Community Applications pages, credited to Deivizzz.
 ###2026.08.27.1
@@ -47,7 +50,7 @@ case "$PRODUCT" in iDX6011|iDX6012) ;; *) echo "Unsupported hardware: $PRODUCT (
 TXZ="&plgdir;/&name;-&version;.txz"
 MARK="&plgdir;/.payload-&version;"
 if [ -f "$TXZ" ] &amp;&amp; { [ ! -f "$MARK" ] || [ "$TXZ" -nt "$MARK" ]; }; then
-  tar xJf "$TXZ" -C "&plgdir;" &amp;&amp; touch "$MARK"
+  tar --no-same-owner -xJf "$TXZ" -C "&plgdir;" &amp;&amp; touch "$MARK"
 fi
 if [ ! -f "&plgdir;/settings.cfg" ]; then
   printf 'LEDS=1\nLED_POWER=1\nLED_ACTIVITY=1\nLED_LAN=0064ff\nLED_DISK_OK=00ff00\nLED_DISK_WARN=ff7800\nLED_DISK_BAD=ff0000\nLED_DISK_STANDBY=ffffff\nPOWERSAVE=0\nPOWERSAVE_START=23:00\nPOWERSAVE_END=07:00\n' &gt; "&plgdir;/settings.cfg"
