@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.03
+
+- Fix LED monitor and fan probe installation when the boot flash masks execute permissions.
+- Extract the payload without restoring archive ownership so the completion marker is written on VFAT.
+
 ## 2026.08.27.2
 
 - Add the upstream iDX6011 line-art icon to the Unraid Plugins and Community Applications pages, credited to Deivizzz.
